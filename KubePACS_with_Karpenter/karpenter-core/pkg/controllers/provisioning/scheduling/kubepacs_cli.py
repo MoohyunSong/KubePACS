@@ -48,6 +48,17 @@ def load_spot_data(spot_data_path=None):
         raise ValueError('SpotLake input must be a JSON record array')
     return data
 
+def allow_arm_from_env():
+    """Whether ARM (Graviton) instance types may be solver candidates.
+
+    Off unless KUBEPACS_ALLOW_ARM is 1/true/yes/on. The default stays off so existing
+    deployments keep their x86-only candidate set; a cluster whose workload images are
+    multi-arch turns it on in the Karpenter controller's environment, which the solver
+    subprocess inherits.
+    """
+    return os.environ.get('KUBEPACS_ALLOW_ARM', '').strip().lower() in ('1', 'true', 'yes', 'on')
+
+
 def get_aws_spot_prices(target_region='us-east-1', allow_arm=True, spot_data_path=None):
     try:
         spot_data = load_spot_data(spot_data_path)
@@ -496,7 +507,9 @@ if __name__ == '__main__':
     parser.add_argument('--workload-intensity', type=str, default='default', help='Workload intensity: default, network, disk, disk_network')
     args = parser.parse_args()
 
-    df = get_aws_spot_prices(target_region=args.region, allow_arm=False, spot_data_path=args.spot_data_path)
+    allow_arm = allow_arm_from_env()
+    sys.stderr.write(f"[KubePACS] ARM instance types {'allowed' if allow_arm else 'excluded'} (KUBEPACS_ALLOW_ARM)\n")
+    df = get_aws_spot_prices(target_region=args.region, allow_arm=allow_arm, spot_data_path=args.spot_data_path)
     if df is None:
         sys.exit(1)
 

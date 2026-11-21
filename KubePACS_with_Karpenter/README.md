@@ -37,6 +37,11 @@ the solver runs from `/tmp`. The API's `data/latest_aws.json` can be reused.
 Build an image containing this CLI revision; a published `*-kubepacs`
 image does not automatically gain changes made in the checkout.
 
+ARM (Graviton) instance types are excluded from the candidate set unless the
+controller sets `KUBEPACS_ALLOW_ARM=true` (also `1`/`yes`/`on`); the solver
+inherits the controller's environment. Turn it on only when every image that
+schedules through a KubePACS NodePool is published for `linux/arm64`.
+
 Without a local path the CLI uses the live CloudFront endpoint with a
 30-second request timeout. An explicitly configured missing/invalid file
 fails instead of falling back to live input. Validate the optimizer path:

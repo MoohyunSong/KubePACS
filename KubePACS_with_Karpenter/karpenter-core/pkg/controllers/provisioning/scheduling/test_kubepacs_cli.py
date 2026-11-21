@@ -48,5 +48,21 @@ class SnapshotTests(unittest.TestCase):
                 get.return_value.raise_for_status.assert_called_once()
 
 
+class AllowArmTests(unittest.TestCase):
+    def test_excluded_by_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(cli.allow_arm_from_env())
+
+    def test_truthy_values_allow(self):
+        for value in ('1', 'true', 'True', 'yes', ' on '):
+            with patch.dict(os.environ, {'KUBEPACS_ALLOW_ARM': value}):
+                self.assertTrue(cli.allow_arm_from_env(), value)
+
+    def test_other_values_keep_excluding(self):
+        for value in ('', '0', 'false', 'no', 'off', 'arm'):
+            with patch.dict(os.environ, {'KUBEPACS_ALLOW_ARM': value}):
+                self.assertFalse(cli.allow_arm_from_env(), value)
+
+
 if __name__ == '__main__':
     unittest.main()
