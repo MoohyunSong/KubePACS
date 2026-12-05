@@ -402,3 +402,13 @@ KubePACS is developed by the [DDPS Lab](https://ddps.cloud/) at Hanyang
 University in collaboration with Universitat Rovira i Virgili. It builds on
 [Karpenter](https://github.com/kubernetes-sigs/karpenter) and the
 [Karpenter AWS provider](https://github.com/aws/karpenter-provider-aws).
+
+This work was supported by the National Research Foundation of Korea (NRF)
+grants funded by the Korea government (NRF-2020R1A2C1102544,
+RS-2023-00265538), the Institute of Information & Communications Technology
+Planning & Evaluation (IITP) grants funded by the Korea government (MSIT)
+(RS-2022-00144309, RS-2025-25441560, RS-2026-25507506), AWS Cloud Credits,
+the European Union through the Horizon Europe projects NEARDATA (101092644),
+CLOUDSTARS (101086248), and EXTRACT (101093110), and the Spanish Ministry of
+Science, Innovation and Universities through the X-AI project
+(PID2023-148202OB-C21).
