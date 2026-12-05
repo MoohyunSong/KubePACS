@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use KubePACS in your research, please cite the Middleware '26 paper below."
+title: "KubePACS"
+abstract: "Kubernetes-native spot-instance provisioning that jointly optimizes cost, performance, and availability, integrated with the Karpenter node autoscaler."
+type: software
+authors:
+  - family-names: Kim
+    given-names: Taeyoon
+    affiliation: Hanyang University
+    orcid: "https://orcid.org/0009-0003-0705-0713"
+  - family-names: Kim
+    given-names: Kyumin
+    affiliation: Hanyang University
+    orcid: "https://orcid.org/0009-0007-2705-1122"
+  - family-names: Molina-Giménez
+    given-names: Enrique
+    affiliation: Universitat Rovira i Virgili
+    orcid: "https://orcid.org/0009-0005-2597-3815"
+  - family-names: García-López
+    given-names: Pedro
+    affiliation: Universitat Rovira i Virgili
+    orcid: "https://orcid.org/0000-0002-9848-1492"
+  - family-names: Lee
+    given-names: Kyungyong
+    affiliation: Hanyang University
+    orcid: "https://orcid.org/0000-0003-0312-4386"
+repository-code: "https://github.com/ddps-lab/KubePACS"
+url: "https://kubepacs.ddps.cloud/"
+license: Apache-2.0
+keywords:
+  - kubernetes
+  - spot instances
+  - karpenter
+  - node autoscaling
+  - cloud cost optimization
+preferred-citation:
+  type: conference-paper
+  title: "KubePACS: Kubernetes Cluster Using Performant, Highly Available, and Cost Efficient Spot Instances"
+  authors:
+    - family-names: Kim
+      given-names: Taeyoon
+      orcid: "https://orcid.org/0009-0003-0705-0713"
+    - family-names: Kim
+      given-names: Kyumin
+      orcid: "https://orcid.org/0009-0007-2705-1122"
+    - family-names: Molina-Giménez
+      given-names: Enrique
+      orcid: "https://orcid.org/0009-0005-2597-3815"
+    - family-names: García-López
+      given-names: Pedro
+      orcid: "https://orcid.org/0000-0002-9848-1492"
+    - family-names: Lee
+      given-names: Kyungyong
+      orcid: "https://orcid.org/0000-0003-0312-4386"
+  collection-title: "Proceedings of the 27th International Middleware Conference"
+  collection-type: proceedings
+  conference:
+    name: "Middleware '26: 27th International Middleware Conference"
+    city: Tarragona
+    country: ES
+    date-start: "2026-12-14"
+    date-end: "2026-12-18"
+  publisher:
+    name: Association for Computing Machinery
+    city: New York
+    region: NY
+    country: US
+  year: 2026
+  month: 12
+  start: 91
+  end: 104
+  pages: 14
+  doi: 10.1145/3801927.3810468
+  url: "https://doi.org/10.1145/3801927.3810468"
