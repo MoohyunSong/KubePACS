@@ -381,14 +381,9 @@ GitHub's **Cite this repository** button uses [`CITATION.cff`](CITATION.cff).
 
 ## Contributing
 
-Bug reports, questions, and pull requests are welcome through
-[GitHub Issues](https://github.com/ddps-lab/KubePACS/issues). Before opening a
-pull request that changes the optimizer, run the local checks:
-
-```sh
-uv run --locked --project optimizer python -m unittest discover -s optimizer -p 'test_*.py'
-uv run --locked --project optimizer python optimizer/check_optimizer.py
-```
+Bug reports, questions, and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues and which checks
+to run before opening a pull request.
 
 ## License
 
